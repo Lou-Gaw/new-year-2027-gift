@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy New Year 2027, My Love 💜</title>
+  <meta name="description" content="A personalized interactive New Year 2027 digital love letter, memories slideshow, purple flower bouquet, and special song." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Great+Vibes&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Top Golden Line & Twinkling Fairy Bulbs -->
+  <div class="top-lights-bar" aria-hidden="true">
+    <div class="top-gold-rule"></div>
+    <div class="fairy-bulbs" id="fairy-bulbs"></div>
+  </div>
+
+  <!-- Live Fireworks & Confetti Canvas -->
+  <canvas id="celebration-canvas" aria-hidden="true"></canvas>
+
+  <!-- Floating 3D Glossy Balloons -->
+  <div class="balloons-layer" id="balloons-layer" aria-hidden="true"></div>
+
+  <!-- Persistent Music Toggle -->
+  <button type="button" class="music-toggle-btn" id="music-toggle-btn" aria-label="Toggle background music">
+    <span id="music-toggle-icon">🎵</span>
+    <span id="music-toggle-text">Sound Off</span>
+  </button>
+  <audio id="bg-audio" loop preload="auto"></audio>
+  <div id="yt-bg-player-wrap" style="position:fixed;width:1px;height:1px;opacity:0.01;pointer-events:none;bottom:0;left:0;overflow:hidden;" aria-hidden="true">
+    <div id="yt-bg-player"></div>
+  </div>
+
+  <main class="app-stage">
+    <!-- ================================================================
+         SCREEN 1: INTRO ENVELOPE ("happy new year, love! / Tap to open!")
+         ================================================================ -->
+    <section class="screen active" id="screen-intro" aria-label="New Year Envelope Intro">
+      <div class="emoji-garland" id="intro-garland" aria-hidden="true">
+        🎆 🥂 🎉 ✨ 💜 🎇 🥂 🎉 ✨ 💜 🎆 🥂 🎉 ✨
+      </div>
+      <h1 class="script-title xl" id="intro-heading">happy new year, love!</h1>
+
+      <div class="envelope-scene" id="intro-envelope-trigger" role="button" tabindex="0" aria-label="Tap envelope to open">
+        <div class="envelope-3d" id="intro-envelope-box">
+          <div class="envelope-peek-paper">
+            <span class="peek-heart">♡</span>
+          </div>
+          <div class="envelope-pocket"></div>
+          <div class="envelope-bottom-flap"></div>
+          <div class="envelope-top-flap"></div>
+        </div>
+      </div>
+
+      <p class="subtle-prompt" id="intro-prompt">Tap to open!</p>
+    </section>
+
+    <!-- ================================================================
+         SCREEN 2: MAIN 2027 GIFT HUB (4 Icons: Letter, Memories, Flower, Song)
+         ================================================================ -->
+    <section class="screen" id="screen-hub" aria-label="2027 Gift Hub">
+      <p class="eyebrow-text" id="hub-eyebrow">WELCOMING 2027 WITH YOU</p>
+      <h2 class="script-title xl" id="hub-heading">Happy New Year, baby!</h2>
+
+      <div class="year-hero-row">
+        <span class="champagne-icon" aria-hidden="true">🥂</span>
+        <span class="year-digits" id="hub-year">2027</span>
+        <span class="champagne-icon" aria-hidden="true">🥂</span>
+      </div>
+
+      <div class="hub-icons-grid">
+        <button type="button" class="hub-card-btn" id="btn-open-letter">
+          <div class="hub-icon-visual">
+            <div class="mini-envelope-icon"></div>
+          </div>
+          <span class="hub-card-label" id="label-tab-letter">My Letter</span>
+        </button>
+
+        <button type="button" class="hub-card-btn" id="btn-open-memories">
+          <div class="hub-icon-visual">
+            <div class="mini-memories-icon">
+              <div class="mini-mem-tile"></div>
+              <div class="mini-mem-tile"></div>
+              <div class="mini-mem-tile"></div>
+              <div class="mini-mem-tile"></div>
+            </div>
+          </div>
+          <span class="hub-card-label" id="label-tab-memories">Memories</span>
+        </button>
+
+        <button type="button" class="hub-card-btn" id="btn-open-flower">
+          <div class="hub-icon-visual">
+            <img src="assets/purple-bouquet.png" alt="Purple Bouquet" class="mini-bouquet-img" id="hub-flower-thumb" />
+          </div>
+          <span class="hub-card-label" id="label-tab-flower">Flower</span>
+        </button>
+
+        <button type="button" class="hub-card-btn" id="btn-open-song">
+          <div class="hub-icon-visual">
+            <img src="assets/fallingforyou-cover.jpg" alt="Our Song Album" class="mini-cd-img" id="hub-song-thumb" />
+          </div>
+          <span class="hub-card-label" id="label-tab-song">Our Song</span>
+        </button>
+      </div>
+
+      <p class="subtle-prompt" id="hub-prompt">Click one to open ♡</p>
+    </section>
+
+    <!-- ================================================================
+         TAB 1: MY LETTER (3-Stage: Closed -> Flap Open Peeking -> Full Parchment)
+         ================================================================ -->
+    <section class="screen" id="screen-letter" aria-label="A Letter For You">
+      <h2 class="script-title lg" id="letter-page-title">A letter for you</h2>
+
+      <!-- Stages 1 & 2: Interactive Envelope -->
+      <div id="letter-envelope-stage">
+        <div class="envelope-scene" id="letter-envelope-trigger" role="button" tabindex="0" aria-label="Open love letter envelope">
+          <div class="envelope-3d" id="letter-envelope-box">
+            <div class="envelope-peek-paper">
+              <span class="peek-heart">♡</span>
+            </div>
+            <div class="envelope-pocket"></div>
+            <div class="envelope-bottom-flap"></div>
+            <div class="envelope-top-flap"></div>
+          </div>
+        </div>
+        <p class="subtle-prompt" id="letter-stage-prompt">Tap the envelope to open it</p>
+      </div>
+
+      <!-- Stage 3: Full Burnt-Edge Vintage Parchment Letter -->
+      <article class="parchment-letter-card" id="letter-parchment-stage" style="display: none;">
+        <p class="parchment-salutation" id="letter-salutation"></p>
+        <div class="parchment-body" id="letter-paragraphs"></div>
+        <p class="parchment-signoff" id="letter-signoff"></p>
+      </article>
+
+      <button type="button" class="back-pill-btn" data-back-hub>← Back</button>
+    </section>
+
+    <!-- ================================================================
+         TAB 2: MEMORIES (Single-Polaroid Auto Slideshow -> 10-Polaroid Wall)
+         ================================================================ -->
+    <section class="screen" id="screen-memories" aria-label="Our Little Memories">
+      <!-- Phase A: Auto-Playing Polaroid Slideshow -->
+      <div class="polaroid-slideshow-wrap" id="memories-slideshow-view">
+        <div class="polaroid-card featured" id="featured-polaroid-card" title="Tap for next memory">
+          <div class="washi-tape"></div>
+          <div class="polaroid-photo-frame">
+            <img id="featured-polaroid-img" src="photos/memory-1.jpg" alt="Memory" />
+          </div>
+          <p class="polaroid-caption" id="featured-polaroid-caption">Memory no. 1</p>
+        </div>
+        <button type="button" class="slideshow-skip-btn" id="btn-skip-slideshow">Skip →</button>
+      </div>
+
+      <!-- Phase B: Full 10-Polaroid Gallery Wall -->
+      <div id="memories-wall-view" style="display: none; width: 100%; flex-direction: column; align-items: center;">
+        <h2 class="script-title lg" id="memories-page-title">Our little memories</h2>
+        <p class="memories-wall-subtitle" id="memories-subtitle">Ten moments to carry into the new year</p>
+        <div class="memories-wall-grid" id="memories-wall-grid"></div>
+        <div style="display: flex; gap: 12px; flex-wrap: wrap; justify-content: center;">
+          <button type="button" class="back-pill-btn" id="btn-replay-slideshow">↺ Replay Slideshow</button>
+          <button type="button" class="back-pill-btn" data-back-hub>← Back</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         TAB 3: PURPLE FLOWERS & 6 FLOATING NOTE CARDS
+         ================================================================ -->
+    <section class="screen" id="screen-flower" aria-label="New Year Purple Flowers For You">
+      <h2 class="script-title lg" id="flower-page-title">New year flowers for you</h2>
+
+      <div class="flower-layout">
+        <div class="flower-notes-col" id="flower-left-notes"></div>
+        <div class="flower-centerpiece">
+          <img src="assets/purple-bouquet.png" alt="Purple Flower Bouquet" class="bouquet-hero-img" id="flower-hero-img" />
+        </div>
+        <div class="flower-notes-col" id="flower-right-notes"></div>
+      </div>
+
+      <button type="button" class="back-pill-btn" data-back-hub>← Back</button>
+    </section>
+
+    <!-- ================================================================
+         TAB 4: OUR SONG FOR THE NEW YEAR + COUPLE SLIDESHOW
+         ================================================================ -->
+    <section class="screen" id="screen-song" aria-label="Our Song For The New Year">
+      <h2 class="script-title lg" id="song-page-title">Our song for the new year</h2>
+
+      <div class="song-outer-card">
+        <div class="song-top-row">
+          <div class="album-cover-box" id="album-cover-play-trigger" role="button" tabindex="0" aria-label="Play or pause fallingforyou">
+            <img src="assets/fallingforyou-cover.jpg" alt="fallingforyou — The 1975 Album Cover" id="song-album-img" />
+            <div class="album-play-badge" id="album-play-badge">
+              <span id="album-badge-icon">▶</span>
+            </div>
+          </div>
+          <div class="mv-action-group">
+            <button type="button" class="watch-mv-circle" id="btn-song-main-play" aria-label="Play or Pause Song">
+              <span id="song-main-play-icon">▶</span>
+            </button>
+            <span class="watch-mv-label" id="song-main-play-label">Play Song</span>
+            <button type="button" class="watch-mv-link-btn" id="btn-watch-mv" aria-label="Watch Music Video on YouTube">
+              Watch MV ↗
+            </button>
+          </div>
+        </div>
+
+        <p class="song-card-script" id="song-card-heading">Our special song</p>
+        <p class="song-card-sub" id="song-card-sub">MADE JUST FOR YOU ♡</p>
+
+        <div class="song-player-bar">
+          <button type="button" class="song-player-btn" id="btn-song-play-toggle" aria-label="Play or pause fallingforyou">
+            <span id="song-pill-icon">▶</span>
+          </button>
+          <div class="song-player-meta">
+            <div class="song-player-title-row">
+              <span class="song-player-track" id="song-pill-label">fallingforyou — The 1975</span>
+              <span class="song-player-time" id="song-player-time">0:00</span>
+            </div>
+            <input type="range" class="song-progress-slider" id="song-progress-slider" min="0" max="100" value="0" step="0.1" aria-label="Seek song position" />
+          </div>
+        </div>
+
+        <div class="song-slideshow-frame" id="song-slideshow-frame" title="Tap to cycle photo">
+          <img src="photos/memory-2.jpg" alt="Couple Memory" id="song-slideshow-img" />
+        </div>
+
+        <p class="song-footer-caption" id="song-footer-note">This one is for us. ♡</p>
+      </div>
+
+      <button type="button" class="back-pill-btn" data-back-hub>← Back</button>
+    </section>
+  </main>
+
+  <!-- Polaroid Lightbox Modal -->
+  <div class="lightbox-backdrop" id="polaroid-lightbox" role="dialog" aria-modal="true" aria-label="Enlarged Memory">
+    <div class="polaroid-card featured" id="lightbox-card">
+      <div class="washi-tape"></div>
+      <div class="polaroid-photo-frame">
+        <img id="lightbox-img" src="" alt="Enlarged memory" />
+      </div>
+      <p class="polaroid-caption" id="lightbox-caption"></p>
+    </div>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
